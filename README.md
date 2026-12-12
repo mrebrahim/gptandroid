@@ -20,6 +20,10 @@ dart run test/engine_test.dart
 GitHub Actions runs the same checks on pushes and pull requests. There are no
 external package dependencies in the engine foundation.
 
+`codemagic.yaml` also exposes an **engine-checks** workflow in Codemagic. Select
+that workflow after Codemagic detects the configuration file. It checks the
+current Dart package; it does not produce an Android or iOS build yet.
+
 ## Engine conventions
 
 - Container arrays store balls from bottom to top.
