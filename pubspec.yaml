@@ -1,0 +1,8 @@
+name: smart_sort
+description: Smart Sort puzzle engine and mobile application.
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
