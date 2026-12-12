@@ -11,6 +11,35 @@ workflows:
       - name: Check Dart formatting
         script: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze Dart code
-        script: dart analyze --fatal-infos
+        script: dart analyze lib test --fatal-infos
       - name: Run engine tests
         script: dart run test/engine_test.dart
+      - name: Validate bundled app puzzles
+        script: dart run test/app_levels_test.dart
+
+  android-apk:
+    name: Smart Sort Android APK
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: stable
+    scripts:
+      - name: Create Android platform files
+        script: |
+          cd app
+          flutter create --platforms=android --project-name=smart_sort_app .
+      - name: Resolve Flutter dependencies
+        script: |
+          cd app
+          flutter pub get
+      - name: Analyze and test Flutter app
+        script: |
+          cd app
+          flutter analyze
+          flutter test
+      - name: Build installable debug APK
+        script: |
+          cd app
+          flutter build apk --debug
+    artifacts:
+      - app/build/app/outputs/flutter-apk/*.apk

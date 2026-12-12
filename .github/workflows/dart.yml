@@ -11,5 +11,6 @@ jobs:
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed lib test
-      - run: dart analyze --fatal-infos
+      - run: dart analyze lib test --fatal-infos
       - run: dart run test/engine_test.dart
+      - run: dart run test/app_levels_test.dart
