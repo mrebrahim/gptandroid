@@ -1,9 +1,9 @@
 /// A container lists balls from bottom to top.
 final class Board {
   Board(Iterable<Iterable<String>> containers, {this.capacity = 4})
-    : containers = List.unmodifiable(
-        containers.map((container) => List<String>.unmodifiable(container)),
-      ) {
+      : containers = List.unmodifiable(
+          containers.map((container) => List<String>.unmodifiable(container)),
+        ) {
     if (capacity < 1 || this.containers.isEmpty) {
       throw ArgumentError('A board needs containers and positive capacity.');
     }
@@ -38,8 +38,7 @@ final class Board {
         destination < 0 ||
         source >= length ||
         destination >= length ||
-        source == destination)
-      return false;
+        source == destination) return false;
     final from = containers[source];
     final to = containers[destination];
     return from.isNotEmpty &&

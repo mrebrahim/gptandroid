@@ -39,14 +39,16 @@ void main() {
     !Board([
       ['red'],
       [],
-    ], capacity: 2).isSolved,
+    ], capacity: 2)
+        .isSolved,
     'partial container does not win',
   );
   check(
     Board([
       ['red', 'blue'],
       ['blue', 'red'],
-    ], capacity: 2).isDeadlocked,
+    ], capacity: 2)
+        .isDeadlocked,
     'full mixed containers without a spare are deadlocked',
   );
 

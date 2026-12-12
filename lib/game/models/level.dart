@@ -35,6 +35,6 @@ final class Level {
   int starsFor(int moves) => moves <= threeStarMoves
       ? 3
       : moves <= twoStarMoves
-      ? 2
-      : 1;
+          ? 2
+          : 1;
 }
